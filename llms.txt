@@ -2,6 +2,8 @@
 
 > Zero-dependency TypeScript library providing professional body registries, data protection law details, and jurisdiction intelligence for 28 countries. Look up compliance rules, look up the recorded cross-border data transfer mechanism, find regulated professions, and rank jurisdictions by confidence score.
 
+Needs: Node.js 14+ or a browser (also Deno, Bun, Workers). No network, no account, no Nostr, no Lightning.
+
 ## ForgeSworn ecosystem
 
 - [ForgeSworn library guide](https://forgesworn.dev/llms.txt): Find related libraries, tools and integration guides by task and runtime.

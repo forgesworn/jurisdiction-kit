@@ -10,6 +10,8 @@
 
 Professional body registries, data protection law details, and jurisdiction intelligence for 28 countries — zero dependencies, fully typed.
 
+**Needs:** Node.js 14+ or a browser (also Deno, Bun, Workers). No network, no account, no Nostr, no Lightning.
+
 ## Why this exists
 
 Building compliance-aware software means tracking professional body registrations, data protection laws, digital consent ages, breach notification deadlines, and cross-border data transfer rules across dozens of jurisdictions. That information is scattered across government registries, regulatory authority websites, and expensive compliance APIs — and it changes constantly.

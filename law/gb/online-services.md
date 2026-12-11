@@ -21,9 +21,13 @@ software attracts almost none of them. Work out which you do.
 
 | Question | If yes, read |
 |---|---|
-| Do you only publish source code or binaries? | Section 6. Nothing else here attaches to publication alone |
+| Do you only publish source code or binaries? | Section 6. Check separate hosting, data handling, commercial activity and defaults below |
 | Do you only use a service somebody else provides, as a member or as the person who runs a group on it? | 2.2. The duties are the provider's |
-| Do you host an app that talks only to servers the user names, with no defaults of yours? | 2.2, then section 3 for your web host's logs |
+| Do you operate a site, even one with no sales or posts? | Check search and user-to-user scope in 2.1, personal data in 3, device access in 4, economic activity in 8 and company disclosures in 9.2 independently |
+| Do you host an app that talks only to servers the user names, with no defaults of yours? | 2.2, then sections 3 and 4 |
+| Does any party process personal data, including logs, reports or identifiers? | 3.1 to 3.5 and 3.7 to 3.9. Identify each party's role and check indirect collection and overseas access |
+| Does an app or site store or access anything on a device? | Section 4 |
+| Does the service search across websites or databases? | 2.1 and 2.13 |
 | Do you ship defaults that point only at servers somebody else runs? | 2.2, then 3.2 for naming them |
 | Do you run, or ship as a default, any server through which one person's content reaches another? A relay, a TURN server, a file store, a forwarder, a chat server | First classify the service and access facility under 2.2 and 2.11; then the applicable parts of 2, 3, 4, 5 and 7 |
 | Do you offer packet forwarding or other communications transport to general users? | Classify it under 7; if it is a public communications service or network, also check 4.1 separately from device storage |
@@ -32,7 +36,7 @@ software attracts almost none of them. Work out which you do.
 | Do you publish, ship or run a way for clients to find other people's servers: adverts, defaults, a built-in list, a directory or an index? | 2.13 |
 | Could somebody under 18 plausibly use it? | 2.5 and 3.6 |
 | Do you hold a key to anybody's content? | 5.4 |
-| Do you take money? | Section 8. For voluntary donations, 8.1 |
+| Is there any economic activity, including third-party funding or revenue? | Section 8. For voluntary donations, 8.1 |
 | Is the operator a project name and not a registered company? | Section 9 |
 | Will a company run the service? What its directors take on personally | 9.1 |
 | Does a company run or name itself on any website? | 9.2 |
@@ -50,8 +54,14 @@ encountered by another user, or other users, of the service" (section 3)
 `[P]`. It does not matter whether content is in fact shared, so long as the
 service has a function that allows it `[P]`.
 
-It is regulated if it has links with the UK and no exemption applies
-(section 4) `[P]`. It has links with the UK if:
+A search service includes an internet service with a search engine.
+Searching just one website or database is excluded from that definition.
+Check mixed functionality under sections 3(5)–(7) and 4(7). See 2.13
+for directories and indexes (sections 3, 4 and 229) `[P]`.
+
+For either route, check links with the UK and applicable exemptions
+(section 4 and Schedule 1) `[P]`. Check Part 5 separately if relevant
+(section 13). A service has UK links if:
 
 - it has a significant number of UK users, or the UK is one of its target
   markets; or
@@ -68,7 +78,7 @@ figure in a published decision is an average of 855 UK visitors a month
 `[S]`. Ofcom counts a visitor as a user, registered or not `[S]`; the Act
 says registration does not matter (section 227(2)) `[P]`.
 
-Exemptions, Schedule 1 Part 1 `[P]`:
+User-to-user exemptions, Schedule 1 Part 1 `[P]`. For search, check the separate exclusions in Schedule 1.
 
 | Exempt where the only user content is | Note |
 |---|---|
@@ -144,10 +154,11 @@ exemption and control tests. Installing a client or selecting the guests in
 an ordinary conversation is not by itself enough `[U]`. Do not assign a
 publisher's possible duties to every ordinary room inviter by definition.
 
-### 2.3 Duties on every regulated service
+### 2.3 Duties for regulated Part 3 services
 
-These apply whatever the size of the service `[P]`, from Ofcom's own
-summary, unless marked:
+Use this as a starting point for user-to-user services of any size
+`[P]`, subject to the qualifications below. For search and combined
+services check the applicable search duties separately.
 
 - Carry out an illegal content risk assessment and keep a written record of
   every one. The record is kept, not filed: nothing read for this note asks
@@ -161,9 +172,9 @@ summary, unless marked:
 - Let people report illegal content easily, and run a complaints procedure.
 - Name a person accountable for the illegal content and reporting duties
   (Codes of Practice measure ICU A2) `[U]`.
-- Carry out a children's access assessment `[S]`.
-- Report detected child sexual exploitation and abuse content to the
-  National Crime Agency (2.6) `[P]`.
+- Carry out a children's access assessment (2.4) `[P]`.
+- Check the reporting duty for child sexual exploitation and abuse
+  (CSEA) content, including commencement and provider location (2.6) `[P]`.
 - Answer an Ofcom information notice `[U]`.
 
 Copyright is outside "illegal content" for these purposes `[U]`.
@@ -172,11 +183,16 @@ Copyright is outside "illegal content" for these purposes `[U]`.
 
 | Service | Duty | When |
 |---|---|---|
-| New, or newly in scope | Illegal content risk assessment | Three months after launch `[P]` |
-| New, or newly in scope | Children's access assessment | Three months `[S]` |
+| New Part 3 service or one entering or re-entering scope, with both sets of guidance available | Illegal content risk assessment and children's access assessment | Within the three-month period beginning on the day the service enters scope (Schedule 3 paragraphs 3–4) `[P]` |
+| First or again treated as likely to be accessed by children, with children's risk assessment guidance available | Children's risk assessment | Within the three-month period beginning on that day (Schedule 3 paragraph 5 and section 37) `[P]` |
 | Existing on 16 December 2024 | Illegal content risk assessment | 16 March 2025 `[S]` |
 | Existing | Children's access assessment | 16 April 2025 `[S]` |
 | Existing and likely to be accessed by children | Children's risk assessment | 24 July 2025 `[S]` |
+
+Check the actual trigger for each service. A feature change can bring
+an existing service into scope. Section 37 also covers late access
+assessments and Ofcom decisions `[P]`. If the date is unknown, record the
+timing rule and request operational evidence before calculating a due date.
 
 ### 2.5 Children
 
@@ -188,45 +204,66 @@ attract them; "significant" can be a small number `[S]`.
 If children are likely to access it: a children's risk assessment, and the
 children's safety duties under Ofcom's Protection of Children Codes `[S]`.
 
-**Under-16 measures.** Announced by the government on 15 June 2026 `[P]`:
+**Under-16 proposal, checked 11 December 2026.** Parliament received
+draft affirmative regulations on 8 December 2026. The following describes
+the draft only. Check approval, final text and commencement before relying
+on it `[P]`.
 
-- A ban for under-16s on "user-to-user platforms, whose purpose is to enable
-  social interaction and which allow users to post material, alongside
-  algorithms". Named: Snapchat, TikTok, YouTube, Instagram, Facebook, X.
-- "We do not intend for messaging services like WhatsApp and Signal to be
-  included in the social media ban."
-- Separate restrictions on livestreaming and on strangers contacting
-  children, including on gaming sites.
-- Regulations expected before Christmas 2026; in force spring 2027.
-- Made under powers in the Children's Wellbeing and Schools Act 2026, which
-  inserts section 214A into the Online Safety Act `[S]`.
-
-Until the regulations are made, their scope is a statement of intent.
+- Draft regulations 3–4 concern access through an account on a restricted
+  service. The proposed test requires a regulated user-to-user service
+  likely to be accessed by children, with encountering regulated user
+  content as a main function, a qualifying feature and no regulation 5
+  exemption. The feature test covers an infinite feed, or specified
+  engagement metrics, recommendations or time-limited content combined
+  with a significant function of interacting with regulated user content.
+  Check the detailed definitions and UK scope `[P]`.
+- Draft regulation 5 turns on **primary function**. Examples include
+  voice or video calling, direct messaging to sender-specified recipients
+  or groups, video games and collaboration on software or written
+  documents `[P]`. A messaging feature alone does not settle a mixed
+  service's classification `[U]`. Assess existing Part 3 duties separately.
+- Draft regulation 1 proposes 26 May 2027 for the account restrictions,
+  including highly effective age checks. Some provisions would start the
+  day after making. Under draft regulation 9, regulated user-to-user
+  services above one million monthly active UK users on average at that
+  point would assess status and, if notifiable, notify Ofcom by 29 April
+  2027 `[P]`. This threshold concerns notification.
 
 ### 2.6 Reporting child sexual exploitation and abuse content
 
-Section 66, and SI 2026/268, in force 7 April 2026 `[P]`.
+**In force for regulated user-to-user services from 7 April 2026.**
+Check the separate commencement position for search functions. Sections
+66 and 70 require systems and processes to secure reporting so far as
+possible. Check whether the material is detected and unreported within
+section 70, including relevant foreign or group reporting arrangements.
+Detection includes being alerted by another person. For a UK provider the
+duty covers all such content on the service. A non-UK provider must limit
+reports to UK-linked content under the statutory test `[P]`.
 
-- Applies to all regulated user-to-user services. Search services are not
-  yet commenced.
-- The duty covers content the service detects, however it became aware of
-  it, including through a user's report. It does not require a service to
-  detect anything.
-- Reports go to the NCA through its Industry Reporting Portal. A provider
-  "must register with the NCA prior to submitting their first report"
-  (regulation 4).
-- Timing (regulation 6): immediately where a child faces an immediate
-  threat; as soon as reasonably practicable where there is a risk of
-  serious harm; otherwise without undue delay.
-- Retention (regulation 8): report reference numbers for five years; the
-  content, the information submitted and the user data for one year.
-- Reporting false information is a criminal offence.
+Where reporting to the National Crime Agency (NCA) applies, SI 2026/268
+sets the following requirements `[P]`:
 
-CEOP and the Internet Watch Foundation are routes for the public. They are
-not the provider's statutory route.
+- Regulations 3–6. Check third-party arrangements, registration before
+  first submission and authorised roles. Use the industry portal or API.
+  Follow the schedules for information and format. Supplement an initial
+  report as further required information becomes available.
+- Regulation 6(6)–(7). Report immediately for an immediate threat to life
+  or immediate risk of serious harm to a child. Report as soon as
+  reasonably practicable for possible serious harm in the near future or
+  a possible urgent safeguarding need. Otherwise report without undue
+  delay.
+- Regulation 7. The registering party must answer an NCA request about
+  itself or a report as soon as reasonably practicable and within seven days.
+- Regulation 8. After an NCA report, retain its reference for five years
+  from issue. The one-year period from submission covers the detected
+  content, submitted information, material used to judge it and specified
+  associated user data. Check the categories and two-week lookback in
+  paragraph (2) for the latter. This provision concerns reported cases.
 
-Possessing or distributing such material is itself an offence. Do not view,
-copy or forward it to check a report `[U]`.
+Section 69 covers materially false information supplied knowingly or
+recklessly `[P]`. Keep public reporting routes separate from the provider's
+statutory arrangements. For this review use process evidence only. Never
+open, copy or forward suspected material to verify a report.
 
 ### 2.7 What a small service is outside
 
@@ -277,9 +314,9 @@ duties attach, and that turns on who else uses them.
 | Who uses the servers | Position | Mark |
 |---|---|---|
 | The provider alone | No second user can encounter anything, so the definition in section 3 is not met. A reading | `[U]` |
-| The closed group that works on a business or project | Exempt as an internal business service, Schedule 1 paragraph 7 | `[P]` |
+| The closed group that works on a business or project | Exempt if all internal business conditions below are met, Schedule 1 paragraph 7 | `[P]` |
 | Family and friends, by invitation | No exemption names it. Regulated only if it has links with the UK (2.1). No decision on a closed service of a handful of people was found | `[U]` |
-| Anybody who finds it | A service to the public. Section 2 applies in full | `[P]` |
+| Anybody who finds it | Assess the service, UK links, provider and exemptions under 2.1–2.2 | `[U]` |
 
 **The internal business exemption**, paragraph 7 `[P]`. All three must hold:
 
@@ -626,8 +663,14 @@ notification 72 hours. `getJurisdiction('GB').dataProtection`.
 
 ### 3.1 When you are a controller
 
-You are a controller for the personal data your own servers handle. For a
-service that cannot read content, that is still usually `[U]`:
+Classify each processing activity separately. A controller determines
+the purposes and means, alone or jointly. A processor acts on a
+controller's behalf. An organisation can have different roles for
+different purposes (UK GDPR Article 4(7)–(8), ICO guidance) `[P]`.
+Check who actually decides why data is used and how, including contractual
+instructions. Server ownership or outsourcing alone cannot answer this.
+
+Even if the service cannot read message content, check for `[U]`:
 
 - IP addresses, at every server you run;
 - identifiers that single out a device or a person, including public keys;
@@ -644,15 +687,26 @@ actual scope of gateway decryption `[U]`.
 
 ### 3.2 The privacy notice
 
-Article 13 `[P]` requires, among other things:
+Where transparency duties apply, check the following against UK GDPR
+Articles 13 and 14, including the relevant exceptions `[P]`.
 
-- the identity and the contact details of the controller;
-- the purposes and the legal basis;
-- the recipients;
-- how long data is kept;
-- the rights of access, rectification, erasure and restriction;
-- the right to complain to the controller (Article 13(2)(ca), added by the
-  2025 Act).
+- For collection directly from the individual, give information at
+  collection. Include any requirement to supply the data and the
+  consequences of withholding it.
+- For indirect collection also give data categories and sources, including
+  whether public. Give information within a reasonable time, at most one
+  month, and no later than any earlier first communication with the person
+  or first disclosure to another recipient as applicable (Article 14(3)).
+- Give the controller's identity and contact details, any applicable
+  representative and data protection officer contacts, purposes, lawful
+  bases, any relevant legitimate interests, recipients or categories and
+  retention periods or criteria.
+- Address applicable international transfers, adequacy or safeguards and
+  how to access them (3.8). Check any automated decisions covered by
+  Article 22C, including relevant profiling, logic and likely consequences.
+- Explain applicable access, correction, erasure, restriction, objection
+  and portability rights, withdrawal of consent, and complaints to the
+  controller and regulator. Check further uses before changing purpose.
 
 If the defaults you ship make a person's device contact a third party, say
 so, and say what that party learns. Typical cases: a default relay, a
@@ -748,8 +802,23 @@ unlikely to result in a risk to people's rights and freedoms (Article 33)
 
 ### 3.8 Transfers abroad
 
-A host or processor outside the UK is a transfer. See `canTransferData` in
-the library for the mechanism between two jurisdictions.
+Apply the ICO's three questions for a restricted transfer under UK GDPR
+`[P]`. Does UK GDPR govern the processing? Does the party being assessed
+initiate sending personal information or making it accessible to an
+organisation outside the UK? Is the recipient a separate legal entity?
+All three must be satisfied. Check who initiates the transfer, especially
+where a processor acts on its controller's instructions.
+
+For a restricted transfer check current UK adequacy regulations, including
+any limits on the recipient or processing. The ICO lists the EEA,
+including France and Ireland, as fully adequate. Where adequacy does not
+cover the transfer, verify the actual safeguards and required assessment
+or a specific applicable Article 49 exception `[P]`.
+
+Record the parties, access, destination and evidence for the route.
+Neither server geography nor professional recognition establishes a
+transfer mechanism. Do not use the library's country-pair lookup to
+decide UK transfer questions.
 
 ### 3.9 Personal and household use
 
@@ -783,8 +852,10 @@ on a person's device. Exceptions:
 | Appearance and preferences | Clear information, and a free way to opt out |
 | Emergency assistance | Location, on the person's request |
 
-What an app keeps on the device in order to work needs no consent and no
-banner. Describe it in the privacy notice all the same `[U]`.
+Check each storage or access purpose against the specific exception
+conditions. If none applies, check consent before the operation `[P]`.
+An app default or a claim that storage helps the app work is insufficient
+evidence of strict necessity `[U]`.
 
 ### 4.1 Public communications providers
 
@@ -1000,8 +1071,9 @@ such a network `[U]`.
 
 ## 8. Trading
 
-These rules attach to economic activity. A free project with no revenue is
-arguably outside them. They apply from the moment money changes hands.
+Check the activity and the provider against each rule below. Consider
+indirect funding and the context of a free service (8.1). The first
+payment is an unreliable proxy for scope `[U]`.
 
 **Electronic Commerce (EC Directive) Regulations 2002, regulation 6**, in
 force `[P]`. A person providing an information society service must make
@@ -1086,33 +1158,22 @@ turnover `[U]`. So donations do not change the answer in 3.4 `[U]`.
 
 This runs through every section above.
 
-- A project name or trading name that is not a registered legal person
-  cannot be a provider or a controller. The person or company behind it is
-  `[U]`.
-- The privacy notice must give the controller's identity (3.2).
-- The ICO register publishes the controller's name and address (3.5).
-- An individual can be the provider under the Online Safety Act (2.2).
-- Once trading, the individual's name goes on business documents
-  (section 8).
-- A company's directors are named on the public register at Companies
-  House, and must verify their identity `[P]`. What else a director takes
-  on is in 9.1.
+Identify who actually controls admission or the search function (2.2,
+2.13), who decides each processing purpose and means (3.1), and who
+trades or operates a company website (8, 9.2). These roles can differ.
+A project name alone is insufficient evidence of who fulfils them `[U]`.
 
-None of these regimes makes room for running a regulated service under a
-pseudonym. The alternatives are to have a registered entity operate the
-service, which names its directors instead, or to publish software only and
-operate nothing. Take advice before choosing, if the choice matters to you.
-
-That paragraph is about regulated services and trading. A website or
-deployment that is neither (visitors cannot post anything other visitors
-see, and nothing is sold) carries none of it. Only data protection applies,
-in proportion to what is collected. Article 13 asks a privacy notice for
-"the identity and the contact details of the controller" (3.2) `[P]`.
-Whether a consistent pseudonym with a working contact address meets
-"identity" was not found decided either way `[U]`. A site that keeps no
-access logs, sets no cookies, runs no analytics and takes no forms handles
-little beyond the address needed to answer each request, which leaves a
-notice little to say `[U]`.
+- Where controller transparency duties apply, give identity and contact
+  details (3.2) `[P]`. Whether a particular pseudonym is sufficient
+  identification remains unresolved here `[U]`. Check the fee register
+  separately (3.4–3.5).
+- Check business-name and service-provider disclosures where applicable
+  (8). A company's website has its own disclosure rules even if no sales
+  take place on it (9.2) `[P]`.
+- Reducing data collection can narrow the questions. Reassess remaining
+  processing, including work done by others on the controller's behalf.
+  A free site without visitor posts can still involve search (2.1),
+  device storage (4) or economic activity (8). Check each independently.
 
 ### 9.1 Directors of the operating company
 
@@ -1347,13 +1408,14 @@ Readings:
 |---|---|---|
 | A significant number of UK users, or the UK as a target market | Online Safety Act duties | 2.1 |
 | An average of 855 UK visitors a month | The lowest figure Ofcom has treated as significant in a published decision. Not a floor | 2.1 |
-| Only a closed group working for the business or project | Exempt from the Online Safety Act | 2.10 |
+| Closed group working for a business or project | Test all internal business exemption conditions | 2.10 |
 | Purely personal or household use | Outside the UK GDPR and the fee | 3.9 |
-| Three months from launch | Risk assessment due | 2.4 |
+| Three months beginning with entry into Part 3 scope, where guidance is available | Initial illegal content risk and children's access assessments. Separate trigger for children's risk | 2.4 |
+| Draft only, over one million monthly active UK users on average | Proposed initial assessment and conditional notification under draft regulation 9 | 2.5 |
 | More than 10,000 people served | Interception and equipment interference capability can be required; changes may have to be notified | 5.3 |
 | More than 3 million UK monthly users, with direct messages | Category 2B | 2.7 |
 | £250 million worldwide and £10 million UK revenue | Ofcom fees | 2.7 |
-| First revenue | Trading rules. Donations alone are not shown to be enough | 8, 8.1 |
+| Economic activity | Check trading rules even if users pay nothing. Assess donations separately | 8, 8.1 |
 | Turnover over £632,000 and more than 10 staff | ICO fee tier 2 | 3.4 |
 | A company runs the service | Directors verify identity; £100 to incorporate online, £50 a year for the confirmation statement online | 9.1 |
 
@@ -1372,23 +1434,27 @@ of the documents; they are drafts and carry no authority.
 
 ## 12. Watch list
 
-| Item | What to look for | Section |
-|---|---|---|
-| Under-16 regulations | The text when laid, expected before Christmas 2026. Whether messaging services are excluded in terms, and how "stranger" contact is defined | 2.5 |
-| Section 121 | Accreditation of scanning technology; any first notice | 2.8 |
-| Ofcom guidance on software and decentralised services | Anything on who the provider is where nobody controls admission | 2.2 |
-| Inboxes open to strangers | Any Ofcom statement or decision on a service whose only stranger content is messages to the operator, or on when an individual provider reads "in the course of" a concern | 2.12 |
-| Transport infrastructure and bundled endpoints | A primary classification of packet relays, mesh transit, gateways and identity-addressed discovery under the access-facility distinction, and treatment of personal communicating endpoints | 2.11 |
-| Discovery of transport servers | Any Ofcom statement or decision on directories, listings or indexes of servers, on whether an index built from many sources is "just one ... database" under section 229(1)(b), or on whether a directory is an access facility | 2.13 |
-| CSEA reporting for search services | Commencement | 2.6 |
-| ICO fee | Amounts change by regulation | 3.4 |
-| Ofcom Codes of Practice | New or strengthened measures | 2.3 |
-| Ofcom guidance on joint liability | The factors for giving a decision or penalty jointly to individuals who control a provider (Online Safety Act Schedule 15, paragraph 6) | 9.1 |
-| Companies House identity verification | The note against unverified names, and verification for people who file | 9.1 |
-| Companies House fees | Amounts change by regulation or fees determination | 9.1 |
+Check by dates are research reminders. Verify relevant items sooner when making a decision.
+
+| Item | What to look for | Section | Check by |
+|---|---|---|---|
+| Under-16 regulations | Parliamentary approval, changes to the scope and exemptions, final instrument and commencement. Check separate proposals on livestreaming and stranger contact | 2.5 | 2026-12-18 |
+| Section 121 | Accreditation of scanning technology; any first notice | 2.8 | 2027-01-04 |
+| Ofcom guidance on software and decentralised services | Anything on who the provider is where nobody controls admission | 2.2 | 2027-01-04 |
+| Inboxes open to strangers | Any Ofcom statement or decision on a service whose only stranger content is messages to the operator, or on when an individual provider reads "in the course of" a concern | 2.12 | 2027-01-04 |
+| Transport infrastructure and bundled endpoints | A primary classification of packet relays, mesh transit, gateways and identity-addressed discovery under the access-facility distinction, and treatment of personal communicating endpoints | 2.11 | 2027-01-04 |
+| Discovery of transport servers | Any Ofcom statement or decision on directories, listings or indexes of servers, on whether an index built from many sources is "just one ... database" under section 229(1)(b), or on whether a directory is an access facility | 2.13 | 2027-01-04 |
+| CSEA reporting for search services | Commencement | 2.6 | 2027-01-04 |
+| ICO fee | Amounts change by regulation | 3.4 | 2027-01-04 |
+| Ofcom Codes of Practice | New or strengthened measures | 2.3 | 2027-01-04 |
+| Ofcom guidance on joint liability | The factors for giving a decision or penalty jointly to individuals who control a provider (Online Safety Act Schedule 15, paragraph 6) | 9.1 | 2027-01-04 |
+| Companies House identity verification | The note against unverified names, and verification for people who file | 9.1 | 2027-01-04 |
+| Companies House fees | Amounts change by regulation or fees determination | 9.1 | 2027-01-04 |
+| UK transfers | UK adequacy decisions, limits on coverage and changes to ICO transfer guidance | 3.8 | 2027-01-04 |
 
 ## 13. Not covered
 
+- A full assessment of Part 5 of the Online Safety Act or of search-specific duties.
 - Consumer law, including the Consumer Rights Act 2015 and the Digital
   Markets, Competition and Consumers Act 2024.
 - Payments, cryptoassets and financial promotion.
@@ -1407,6 +1473,7 @@ of the documents; they are drafts and carry no authority.
 
 | Date | Change |
 |---|---|
+| 11 December 2026 | Partial review of 1, 2.1, 2.3–2.6, 2.10, 3.1–3.2, 3.8, 4, 8–10 and 12–13. Separate search and website checks, scope triggers, draft under-16 measures, statutory reporting, actual data roles, transparency and UK transfers. Added watch reminders. Full review dates unchanged. |
 | 25 October 2026 | Partial update: new 2.13, discovering transport servers: operators' own adverts, default read servers, built-in lists, and directories or indexes, with approving and ranking. Sections 3, 4, 55, 57, 146(10)–(12), 226, 228, 229 and 236, Schedule 1 paragraphs 1 to 7, explanatory notes paragraphs 52–53, 318, 320, 927–933 and 939–941, and the definitions in Ofcom's Illegal content Codes of Practice for search services read verbatim. Applications by design are unchecked. Pointers to 2.13 added in 2.2 and 2.11. Scoping row and watch list row added. Overall verified/review dates unchanged. |
 | 23 October 2026 | Partial update: new 9.2, what a company website must show. Regulations 24, 25, 27 and 28 of SI 2015/17 read verbatim. Scoping row added. Overall verified/review dates unchanged. |
 | 23 October 2026 | Partial update: new 2.12, an inbox strangers can write to. Sections 3, 227 and 233, the 236 definitions of "content" and "encounter", Schedule 1 paragraphs 1 and 7, and the explanatory notes on section 227 read verbatim. Applications by context are unchecked. Scoping row added. Overall verified/review dates unchanged. |
@@ -1425,6 +1492,15 @@ of the documents; they are drafts and carry no authority.
 | 22 October 2026 | Section 9: the pseudonym paragraph is about regulated services and trading; what applies to a website that is neither. No new research; new statements marked `[U]` or tied to 3.2 |
 
 ## 15. Sources
+
+Primary material checked 11 December 2026 for the changes listed in section 14:
+
+- Online Safety Act 2023, [section 3](https://www.legislation.gov.uk/ukpga/2023/50/section/3), [section 4](https://www.legislation.gov.uk/ukpga/2023/50/section/4), [section 229](https://www.legislation.gov.uk/ukpga/2023/50/section/229), [Schedule 3](https://www.legislation.gov.uk/ukpga/2023/50/schedule/3) and [section 37](https://www.legislation.gov.uk/ukpga/2023/50/section/37).
+- Under-16 proposal, [Parliamentary procedure](https://api.parliament.uk/procedure-browser/work-packages/k4HP9bwQ) and [draft instrument, regulations 1–5 and 9](https://www.legislation.gov.uk/ukdsi/2027/9780348289893/data.xml).
+- Reporting, [section 66 and commencement](https://www.legislation.gov.uk/ukpga/2023/50/section/66), [section 69](https://www.legislation.gov.uk/ukpga/2023/50/section/69), [section 70](https://www.legislation.gov.uk/ukpga/2023/50/section/70), [SI 2026/268, regulations 3–8](https://www.legislation.gov.uk/uksi/2026/268/made/data.xml) and [Ofcom guidance](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/duty-to-report-child-sexual-exploitation-and-abuse-csea-content-know-the-rules-and-how-to-comply).
+- UK GDPR [Article 4](https://www.legislation.gov.uk/eur/2016/679/article/4/data.xml), [Article 13](https://www.legislation.gov.uk/eur/2016/679/article/13/data.xml) and [Article 14](https://www.legislation.gov.uk/eur/2016/679/article/14/data.xml).
+- ICO guidance on [processing roles](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/how-do-you-determine-whether-you-are-a-controller-or-processor/), [international transfers](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-brief-guide-to-international-transfers/) and [UK adequacy](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/adequacy-regulations/is-the-restricted-transfer-covered-by-adequacy-regulations/).
+- Websites, [PECR regulation 6](https://www.legislation.gov.uk/uksi/2003/2426/regulation/6/data.xml), [ICO guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/) and [company website disclosures](https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material).
 
 Primary, read 25 October 2026 for section 2.13 only:
 

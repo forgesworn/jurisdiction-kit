@@ -18,13 +18,15 @@ usage() {
 Usage: law-notes.sh <command> [note] [section]
 
   path                   print the directory the notes are in
-  status                 every note with its verified and review-by dates
+  status                 note dates and watch items due for a source check
   sections <note>        the numbered headings of a note
   section <note> <n>     one section, for example: section gb/online-services 2.6
   watch <note>           the note's watch list
 
 A note is named by its path under law/ without the extension, for example
 gb/online-services.
+Status exits 3 for overdue or undated notes, otherwise 4 for watch items
+due today or earlier, or missing watch dates. A reminder is not a legal deadline.
 EOF
 }
 
@@ -71,6 +73,27 @@ header_date() {
   ' "$1"
 }
 
+# Section numbers vary by note. Dates are editorial reminders, not a
+# network check. A missing date must not silently disable a reminder.
+watch_due() {
+  awk -F '[|]' -v today="$2" '
+    /^## [0-9]+\. Watch list$/ { watching = 1; next }
+    watching && /^## / { exit }
+    watching && /^[|]/ {
+      item = $2; date = $(NF - 1)
+      gsub(/^[ \t]+|[ \t]+$/, "", item)
+      gsub(/^[ \t]+|[ \t]+$/, "", date)
+      if (item == "Item" || item ~ /^[-:]+$/) next
+      rows++
+      if (date !~ /^[0-9][0-9][0-9][0-9]-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$/)
+        print item " (missing or invalid check date)"
+      else if (date <= today)
+        print item " (" date ")"
+    }
+    END { if (!rows) print "missing watch items" }
+  ' "$1"
+}
+
 print_section() {
   awk -v want="$2" '
     function level(line,    hashes) {
@@ -99,6 +122,7 @@ case "$command" in
     need_notes
     today=${LAW_NOTES_TODAY:-$(date +%Y-%m-%d)}
     overdue=0
+    watch_needed=0
     for file in "$notes"/*/*.md; do
       [ -f "$file" ] || continue
       name=${file#"$notes"/}
@@ -114,9 +138,18 @@ case "$command" in
       else
         state='ok'
       fi
+      due=$(watch_due "$file" "$today")
+      if [ -n "$due" ]; then
+        watch_needed=1
+        if [ "$state" = ok ]; then state='WATCH DUE'; else state="$state / WATCH DUE"; fi
+      fi
       printf '%s\tverified %s\treview by %s\t%s\n' "$name" "${verified:-?}" "${review:-?}" "$state"
+      if [ -n "$due" ]; then
+        printf '%s\n' "$due" | sed 's/^/  Check /'
+      fi
     done
     [ "$overdue" -eq 0 ] || exit 3
+    [ "$watch_needed" -eq 0 ] || exit 4
     ;;
 
   sections)

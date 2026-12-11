@@ -24,7 +24,7 @@ Every claim of law carries a mark saying how it was checked.
 
 | Mark | Meaning |
 |---|---|
-| `[P]` | Primary. The statute on legislation.gov.uk, or the regulator's own page, read on the verified date |
+| `[P]` | Primary. The statute on legislation.gov.uk, or the regulator's own page, read on the verification date or a dated partial update |
 | `[S]` | Secondary. A law firm, press report or parliamentary summary |
 | `[U]` | Unchecked. General knowledge or a reading of the text, not confirmed against a source for this note |
 
@@ -35,10 +35,10 @@ Where a note interprets a provision, it says so.
 
 1. Answer the scoping questions at the top of the note. They decide which
    sections apply.
-2. Read those sections, and the watch list.
-3. Write the project's own position in the project's repository: what it
-   runs, which regimes it treats as applying, and what it has done about
-   each. Link to the note for the law; do not copy the law across.
+2. Read those sections, the watch list and the exclusions.
+3. Report what the project runs, which regimes apply, and what it has
+   done about each. Write project documents only when requested. Link
+   to the note for the law.
 4. Keep facts about the project out of these notes. A note says what the
    law is. A project's documents say how the project meets it.
 
@@ -46,8 +46,13 @@ Where a note interprets a provision, it says so.
 
 - Re-read a section's sources before changing its verified date. Change the
   date only for what was re-read.
-- When a watch list item moves, update the section it belongs to and remove
-  it from the list.
+- Put a research reminder in the final `Check by` column of each watch
+  row as `YYYY-MM-DD`. When checked, update the affected section, change
+  log, source links and next question or remove a resolved item.
+  `skill/scripts/law-notes.sh status` reports due reminders from that date
+  (exit 4). An overdue or undated note takes precedence (exit 3).
+  Run it before using the notes. It checks dates locally. Verify any
+  material developments against current sources even before a reminder.
 - Add a line to the note's change log for every change of substance.
 - A note past its review date is still the best starting point. Treat its
   `[S]` and `[U]` claims as leads, and its `[P]` claims as likely but dated.

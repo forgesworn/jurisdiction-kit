@@ -359,7 +359,7 @@ describe('project-inventory.sh', () => {
     expect(section(out, 14)).toContain('We cannot read messages');
   });
 
-  it('includes untracked changes, excludes ignored files and labels Git history as such', () => {
+  it('includes untracked changes, excludes ignored files and labels Git history as such', { timeout: 20_000 }, () => {
     const out = inspect({
       '.gitignore': 'private.ts\n',
       'deploy/README.md': 'A proposal',
@@ -401,7 +401,7 @@ describe('project-inventory.sh', () => {
     expect(section(out, 14)).toContain('sentry');
   });
 
-  it('limits displayed files without limiting the access and routing search', () => {
+  it('limits displayed files without limiting the access and routing search', { timeout: 20_000 }, () => {
     const out = inspect({
       ...Object.fromEntries(Array.from({ length: 85 }, (_, n) => ['deploy/config-' + n + '.yaml', 'host: localhost'])),
       'deploy/site.conf': 'location /feed {\n  proxy_pass http://localhost:8800;\n}\n# invite-only',

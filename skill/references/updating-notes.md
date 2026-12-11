@@ -4,11 +4,7 @@ Read `law/README.md` in the repository first. It sets the evidence marks and the
 
 ## When
 
-- A note is past its review date.
-- An owner asks a question the note cannot answer. Answer it from sources, then write the answer into the note in the same piece of work, so that it is asked once.
-- A watch list item has moved.
-- A project needs a subject or jurisdiction the notes do not cover.
-- A claim marked `[S]` or `[U]` matters to a decision and should be checked.
+Edit shared research when the owner requests note maintenance. An overdue note, a moved watch item, missing coverage or a material uncertainty may need research during a project check. Report the finding and sources there without modifying the shared notes.
 
 Update only what the occasion needs. A full re-read is for the review date.
 
@@ -19,7 +15,7 @@ Update only what the occasion needs. A full re-read is for the review date.
 3. A government announcement.
 4. A law firm, parliamentary library or press summary.
 
-1 to 3 earn `[P]`. 4 earns `[S]`. Anything you did not read for this update stays or becomes `[U]`.
+1 to 3 earn `[P]`. 4 earns `[S]`. Mark new unsourced statements `[U]`. Preserve unaffected claims and the dates they were checked.
 
 ## The quoting rule
 
@@ -38,7 +34,7 @@ Reading a provision is not the same as applying it. Where the note draws a concl
 - The section's text and marks.
 - A new subsection goes at the end of its section: 2.10 after 2.9. Never renumber. Projects and the skill's own files refer to sections by number.
 - The scoping questions in section 1, if the new text answers a question they do not ask.
-- The watch list: remove what has happened, add what is now expected.
+- Update the watch list with the next question and a `YYYY-MM-DD` date in the final **Check by** column for each item. These are research reminders. Advance a due date only after checking the item. Distinguish draft, made and commenced rules.
 - The thresholds table, if a number changed.
 - The change log: date, and what changed.
 - The header's Verified date, only if every section was re-read. Otherwise leave it and let the change log carry the partial update.
@@ -57,4 +53,4 @@ One file per jurisdiction and subject, `law/<iso code>/<subject>.md`, code in lo
 
 ## Landing it
 
-Work on a branch. Commit type `docs:`. Run the repository's tests. Open a pull request and leave merging to the owner unless told otherwise.
+Use a branch for local edits and run the repository tests. Commit, push, open a pull request or merge only as authorised by the owner. If a host restricts tests or writes, hand the remaining steps to the host.

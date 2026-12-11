@@ -22,11 +22,11 @@ function notes(): string[] {
     );
 }
 
-function run(args: string[], today?: string): { out: string; code: number } {
+function run(args: string[], today?: string, notesDir?: string): { out: string; code: number } {
   try {
     const out = execFileSync('sh', [script, ...args], {
       encoding: 'utf8',
-      env: { ...process.env, ...(today ? { LAW_NOTES_TODAY: today } : {}) },
+      env: { ...process.env, LAW_NOTES_DIR: notesDir ?? '', ...(today ? { LAW_NOTES_TODAY: today } : {}) },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     return { out, code: 0 };
@@ -96,11 +96,41 @@ describe('law-notes.sh', () => {
     expect(run(['path']).out.trim()).toBe(law);
   });
 
-  it('says a note is overdue the day after its review date, and not on the day', () => {
-    expect(run(['status'], '2027-03-28')).toMatchObject({ code: 0 });
-    const late = run(['status'], '2027-03-29');
-    expect(late.code).toBe(3);
-    expect(late.out).toContain('OVERDUE');
+  it('checks individual reminders independently from the full review deadline', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'watch-'));
+    try {
+      mkdirSync(join(dir, 'gb'));
+      const file = join(dir, 'gb', 'service.md');
+      const note = [
+        '| Verified | 1 January 2026 |',
+        '| Review by | 28 March 2027 |',
+        '## 8. Watch list',
+        '| Item | What to look for | Section | Check by |',
+        '|---|---|---|---|',
+        '| Proposed law | Vote | 2 | 2026-12-18 |',
+        '| Fees | Rates | 3 | 2027-01-04 |',
+        '## 9. Sources',
+        '| Old paper | Published | 1 | 1999-12-01 |',
+      ].join('\n');
+      writeFileSync(file, note);
+      expect(run(['status'], '2026-12-17', dir).code).toBe(0);
+      const due = run(['status'], '2026-12-18', dir);
+      expect(due.code).toBe(4);
+      expect(due.out).toContain('Proposed law');
+      expect(due.out).not.toContain('Fees');
+      const reviewDay = run(['status'], '2027-03-28', dir);
+      expect(reviewDay.code).toBe(4);
+      expect(reviewDay.out).toContain('Fees');
+      expect(reviewDay.out).not.toContain('OVERDUE');
+      const late = run(['status'], '2027-03-29', dir);
+      expect(late.code).toBe(3);
+      expect(late.out).toContain('OVERDUE');
+      expect(late.out).toContain('Proposed law');
+      writeFileSync(file, note.replace('2026-12-18', ''));
+      expect(run(['status'], '2026-01-02', dir).code).toBe(4);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('prints one subsection and stops at the next', () => {
@@ -225,7 +255,7 @@ describe('project-inventory.sh', () => {
   const report = execFileSync('sh', [inventory, dir], { encoding: 'utf8' });
   rmSync(dir, { recursive: true, force: true });
 
-  it('names every host the code contacts, with where it first appears', () => {
+  it('lists literal host candidates with first references', () => {
     const hosts = section(report, 1);
     expect(hosts).toMatch(/^relay\.one\.net\t1\tsrc\/app\.ts:1$/m);
     expect(hosts).toMatch(/^stun\.three\.com\t1\tsrc\/app\.ts:2$/m);
@@ -282,18 +312,107 @@ describe('project-inventory.sh', () => {
     expect(section(report, 5)).toContain('deploy/l402/aperture.yaml');
   });
 
-  it('finds a server that holds a content key, and says what follows', () => {
+  it('reports positive and negative key references without deciding custody', () => {
     const keys = section(report, 6);
-    const holds = keys.slice(0, keys.indexOf('Says it does not'));
-    expect(holds).toContain('deploy/host.service:1:');
-    expect(holds).toContain('can read what it');
+    expect(keys).toContain('deploy/host.service:1:');
+    expect(keys).toContain('deploy/blind.service:1:');
+    expect(keys).not.toContain('It can read what it');
+    expect(keys).not.toContain('Says it holds one');
   });
 
-  it('does not count a server that is never given the key as holding one', () => {
-    const keys = section(report, 6);
-    const holds = keys.slice(0, keys.indexOf('Says it does not'));
-    expect(holds).not.toContain('deploy/blind.service');
-    expect(keys.slice(keys.indexOf('Says it does not'))).toContain('deploy/blind.service:1:');
+  function inspect(files: Record<string, string>, prepare?: (cwd: string) => void): string {
+    const cwd = project(files);
+    try {
+      prepare?.(cwd);
+      return execFileSync('sh', [inventory, cwd], { encoding: 'utf8' });
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
+  }
+
+  it('distinguishes a client-held key from evidence about the operator', () => {
+    const result = inspect({
+      'deploy/README.md': "The client holds the room key on the user's device.",
+      'src/client.ts': 'const messageKey = await getKey()',
+      'docs/legal/privacy.md': 'We cannot read your messages.',
+    });
+    expect(section(result, 6)).toContain('deploy/README.md:1:');
+    expect(section(result, 6)).toContain('src/client.ts:1:');
+    expect(section(result, 6)).not.toContain('operator may run holds a key');
+    expect(section(result, 14)).toContain('We cannot read your messages');
+  });
+
+  it('finds update calls and reporting code while treating standalone notices as claims', () => {
+    const out = inspect({
+      'src/start.ts': "fetch('https://api.github.com/repos/demo/app/releases/latest')",
+      'src/report/send.ts': "fetch('https://reports.thirdparty.org')",
+      'src/update.ts': "fetch('https://raw.githubusercontent.com/demo/app/main/releases.json')",
+      'privacy.html': '<a href="https://linked-only.org">We cannot read messages.</a>',
+      'terms.md': 'Terms',
+    });
+    expect(section(out, 1)).toContain('reports.thirdparty.org');
+    expect(section(out, 1)).not.toContain('linked-only.org');
+    expect(section(out, 13)).toContain('privacy.html');
+    expect(section(out, 13)).toContain('terms.md');
+    expect(section(out, 14)).toContain('api.github.com');
+    expect(section(out, 14)).toContain('raw.githubusercontent.com');
+    expect(section(out, 14)).toContain('We cannot read messages');
+  });
+
+  it('includes untracked changes, excludes ignored files and labels Git history as such', () => {
+    const out = inspect({
+      '.gitignore': 'private.ts\n',
+      'deploy/README.md': 'A proposal',
+      'src/new.ts': "fetch('https://work-in-progress.org')",
+      'private.ts': "fetch('https://ignored.org')",
+      'docs/legal/privacy.md': '[INPUT: dates]',
+    }, (cwd) => {
+      execFileSync('git', ['init', '-q'], { cwd });
+      execFileSync('git', ['add', 'deploy'], { cwd });
+    });
+    expect(section(out, 1)).toContain('work-in-progress.org');
+    expect(out).toContain('Untracked paths');
+    expect(out).not.toContain('ignored.org');
+    expect(section(out, 13)).toMatch(/\[INPUT\]\t1/);
+    expect(section(out, 12)).not.toContain('First deploy commit:');
+  });
+
+  it('keeps archived claims out of current coverage and counts markers past 40 files', () => {
+    const out = inspect({
+      ...Object.fromEntries(Array.from({ length: 45 }, (_, n) => ['docs/legal/item-' + n + '.md', '[DECISION: owner]'])),
+      'docs/legal/archive/old.md': 'updates.thirdparty.org [INPUT: resolved]',
+      'docs/legal/privacy.md': '[INPUT: contact] We cannot read your messages.',
+      'src/update.ts': "fetch('https://updates.thirdparty.org')",
+    });
+    expect(section(out, 13)).toMatch(/\[DECISION\]\t45/);
+    expect(section(out, 13)).toMatch(/\[INPUT\]\t1/);
+    expect(section(out, 14)).toContain('updates.thirdparty.org');
+    expect(section(out, 14)).toContain('docs/legal/privacy.md:1:');
+  });
+
+  it('finds query paths and IP literals and keeps providers beyond the displayed excerpt', () => {
+    const out = inspect({
+      'src/app.ts': "fetch('/feed?page=1')\nfetch('https://192.0.2.1/ping')",
+      'package.json': JSON.stringify({ description: 'sample '.repeat(40), dependencies: { sentry: '1.0' } }),
+      'privacy.html': 'A notice',
+    });
+    expect(section(out, 1)).toContain('192.0.2.1');
+    expect(section(out, 3)).toContain('/feed?page=1');
+    expect(section(out, 14)).toContain('sentry');
+  });
+
+  it('limits displayed files without limiting the access and routing search', () => {
+    const out = inspect({
+      ...Object.fromEntries(Array.from({ length: 85 }, (_, n) => ['deploy/config-' + n + '.yaml', 'host: localhost'])),
+      'deploy/site.conf': 'location /feed {\n  proxy_pass http://localhost:8800;\n}\n# invite-only',
+    }, (cwd) => {
+      execFileSync('git', ['init', '-q'], { cwd });
+      execFileSync('git', ['add', 'deploy'], { cwd });
+    });
+    expect(section(out, 3)).toContain('6 more matches omitted');
+    expect(section(out, 3)).toContain('deploy/site.conf:2:');
+    expect(section(out, 3)).toContain('deploy/site.conf:4:');
+    expect(section(out, 3)).not.toContain('as open to anybody');
   });
 
   it('finds code that hands content to a model', () => {

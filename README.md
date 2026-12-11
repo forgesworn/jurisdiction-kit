@@ -438,7 +438,7 @@ The notes are not part of the npm package. They are research, not legal advice.
 
 ### Agent skill
 
-[`skill/`](./skill/SKILL.md) is a skill for Claude Code and Codex that applies the notes to a project, so the research is read and not repeated. It inventories what a project runs and ships, says which regimes apply, drafts or checks the project's legal documents, and updates a note when one is due.
+[`skill/`](./skill/SKILL.md) is a skill for Claude Code and Codex that applies the notes to a project, so the research is read and not repeated. It inventories what a project runs and ships, says which regimes apply, drafts or checks the project's legal documents, and updates shared research when requested. Checks are read-only. The inventory lists leads that require verification against code and deployment evidence.
 
 Install it from a checkout of this repository, by symlink, so it stays beside the notes it reads:
 
@@ -453,7 +453,7 @@ The last line gives Claude Code an agent that runs the skill on Opus at medium e
 Without an agent, the script is useful on its own:
 
 ```bash
-skill/scripts/law-notes.sh status                          # every note, its dates, whether it is due
+skill/scripts/law-notes.sh status                          # note dates, overdue notes (exit 3) and due watch checks (exit 4)
 skill/scripts/law-notes.sh section gb/online-services 2.6  # one section
 skill/scripts/project-inventory.sh /path/to/project        # what a project runs, ships and contacts
 ```
